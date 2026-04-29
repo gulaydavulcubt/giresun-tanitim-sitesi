@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Yöresel - Giresun Ağzı</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    /* Renk paleti */
+    :root {
+      --forest-900: #0b2a22;   /* çok koyu yeşil */
+      --forest-800: #0f3b2e;   /* koyu yeşil */
+      --forest-700: #13533c;   /* ana koyu yeşil */
+      --forest-500: #1c7a57;   /* vurgu yeşil */
+      --leaf-300:  #7fc79b;    /* açık ton */
+      --glass-bg:  rgba(19, 83, 60, 0.15); /* cam zemin */
+      --glass-card: rgba(255, 255, 255, 0.08); /* cam kart */
+      --text:      #e9f6ee;
+      --muted:     #cfe9d8;
+      --shadow:    rgba(0, 0, 0, 0.35);
+      --border:    rgba(255, 255, 255, 0.25);
+    }
+
+    /* Sayfa arka plan: koyu yeşil degrade + doku */
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 500px at 10% 10%, rgba(127, 199, 155, 0.08), transparent 60%),
+        radial-gradient(900px 400px at 90% 20%, rgba(28, 122, 87, 0.08), transparent 60%),
+        linear-gradient(135deg, var(--forest-900), var(--forest-800) 40%, var(--forest-700));
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Üst başlık: koyu yeşil + cam */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: saturate(130%) blur(10px);
+      background: linear-gradient(180deg, rgba(11, 42, 34, 0.65), rgba(11, 42, 34, 0.35));
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 10px 30px var(--shadow);
+    }
+    .brand {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: radial-gradient(circle at 30% 30%, var(--leaf-300), var(--forest-500));
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.15), 0 6px 16px var(--shadow);
+    }
+    .brand h1 {
+      font-size: 20px;
+      margin: 0;
+      letter-spacing: 0.3px;
+    }
+
+    /* Menü: koyu yeşil ve hover cam parlaması */
+    nav {
+      background: linear-gradient(180deg, rgba(19, 83, 60, 0.35), rgba(19, 83, 60, 0.2));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      gap: 14px;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: all 180ms ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    nav a:hover {
+      color: #ffffff;
+      background: rgba(28, 122, 87, 0.18);
+      box-shadow: 0 6px 16px rgba(28, 122, 87, 0.25);
+      transform: translateY(-1px);
+    }
+
+    /* Sayfa içeriği konteyneri */
+    .container {
+      max-width: 1000px;
+      margin: 28px auto;
+      padding: 0 20px 40px;
+    }
+
+    /* Glass kart: cam efekti + ince sınır + yumuşak gölge */
+    .card {
+      backdrop-filter: blur(18px) saturate(120%);
+      background: var(--glass-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 50px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.08);
+      overflow: hidden;
+    }
+
+    /* Kart başlık */
+    .card-header {
+      padding: 20px 24px;
+      background: linear-gradient(180deg, rgba(31, 97, 72, 0.35), rgba(31, 97, 72, 0.18));
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #ffffff;
+    }
+    .card-header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Liste alanı */
+    .card-body {
+      padding: 22px 24px 28px;
+      background: linear-gradient(180deg, var(--glass-bg), transparent);
+    }
+    .list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 14px 22px;
+    }
+    @media (max-width: 720px) {
+      .list { grid-template-columns: 1fr; }
+    }
+
+    /* Liste öğesi: cam yongaları */
+    .item {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+      transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+    }
+    .item:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.3);
+    }
+    .term {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .mean {
+      color: var(--muted);
+    }
+
+    /* Alt bilgi */
+    footer {
+      padding: 24px 20px 40px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Giresun Yöresel Ağzı</h1>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html">Ana Sayfa</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>Giresun'a özgü kelimeler</h2>
+        <p>Giresun ağzından derlenen, yöreye has ve bilinen kelimeler.</p>
+      </div>
+      <div class="card-body">
+        <div class="list">
+          <div class="item"><span class="term">Abrul</span> — <span class="mean">Nisan ayı</span></div>
+          <div class="item"><span class="term">Accuk</span> — <span class="mean">Azıcık</span></div>
+          <div class="item"><span class="term">Alamuk</span> — <span class="mean">Bunaltıcı hava</span></div>
+          <div class="item"><span class="term">Angut</span> — <span class="mean">Avanak, saf kişi</span></div>
+          <div class="item"><span class="term">Artuk</span> — <span class="mean">Yemekten kalan</span></div>
+          <div class="item"><span class="term">Avu</span> — <span class="mean">Zehir</span></div>
+          <div class="item"><span class="term">Aşar</span> — <span class="mean">Turşu</span></div>
+          <div class="item"><span class="term">Aşki</span> — <span class="mean">Sebep, neden</span></div>
+          <div class="item"><span class="term">Bıcılgan</span> — <span class="mean">Isırgan otu</span></div>
+          <div class="item"><span class="term">Cırnak</span> — <span class="mean">Tırnak</span></div>
+          <div class="item"><span class="term">Çullu</span> — <span class="mean">Yorgan</span></div>
+          <div class="item"><span class="term">Dızmana</span> — <span class="mean">Hamur işi çörek</span></div>
+          <div class="item"><span class="term">Fındıkkabuğu</span> — <span class="mean">Yakacak malzeme</span></div>
+          <div class="item"><span class="term">Gıdı</span> — <span class="mean">Çene altı</span></div>
+          <div class="item"><span class="term">Goyak</span> — <span class="mean">Çamur, bataklık</span></div>
+          <div class="item"><span class="term">İspidik</span> — <span class="mean">Küçük tavuk</span></div>
+          <div class="item"><span class="term">Kavurmaç</span> — <span class="mean">Mısır unu kavurma</span></div>
+          <div class="item"><span class="term">Kenger</span> — <span class="mean">Yabani dikenli bitki</span></div>
+          <div class="item"><span class="term">Kömeç</span> — <span class="mean">Mısır ekmeği</span></div>
+          <div class="item"><span class="term">Lazut</span> — <span class="mean">Mısır</span></div>
+          <div class="item"><span class="term">Mısır gaşası</span> — <span class="mean">Mısır lapası</span></div>
+          <div class="item"><span class="term">Pancar</span> — <span class="mean">Karalahana</span></div>
+          <div class="item"><span class="term">Pestil</span> — <span class="mean">Kurutulmuş meyve ezmesi</span></div>
+          <div class="item"><span class="term">Sıraç</span> — <span class="mean">Çoban</span></div>
+          <div class="item"><span class="term">Taka</span> — <span class="mean">Küçük balıkçı teknesi</span></div>
+          <div class="item"><span class="term">Tırhıl</span> — <span class="mean">Yaramaz çocuk</span></div>
+          <div class="item"><span class="term">Zıngıldak</span> — <span class="mean">Gürültü çıkaran şey</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
